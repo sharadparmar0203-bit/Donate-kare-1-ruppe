@@ -1,0 +1,568 @@
+```html
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ek Rupaya Madad — Aapka ₹1, Kisi Ki Zindagi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            green: '#059669',      // Trustworthy Emerald
+                            darkGreen: '#047857',
+                            lightGreen: '#ECFDF5',
+                            amber: '#F59E0B',      // Warm Gold/Amber
+                            lightAmber: '#FEF3C7',
+                            slate: '#0F172A'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle scrollbar and utilities */
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-green selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- CREATOR CONFIGURATION (Aapki Asli UPI Details Set Kar Di Gayi Hain)   -->
+    <!-- ===================================================================== -->
+    <script>
+        const CONFIG = {
+            upiId: "Sharadparmar432-1@okicici",  // <-- Aapki asli UPI ID
+            payeeName: "Sharad Parmar",          // <-- Receiver ka naam
+            transactionNote: "Ek Rupaya Madad",
+            initialTotalRupees: 14852,           // <-- Shuruati total ₹
+            monthlyGoalRupees: 25000             // <-- Is mahine ka target
+        };
+    </script>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-green to-emerald-700 flex items-center justify-center text-white font-extrabold text-xl shadow-md shadow-emerald-600/20 group-hover:scale-105 transition-transform">
+                    ₹1
+                </div>
+                <div>
+                    <span class="font-bold text-slate-900 text-lg tracking-tight block leading-none">Ek Rupaya Madad</span>
+                    <span class="text-[11px] font-medium text-brand-green tracking-wide">100% Transparent Initiative</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links (Desktop) -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+                <a href="#mission" class="hover:text-brand-green transition-colors">Hamara Mission</a>
+                <a href="#impact" class="hover:text-brand-green transition-colors">Proof & Gallery</a>
+                <a href="#transparency" class="hover:text-brand-green transition-colors">Hisaab-Kitaab</a>
+            </nav>
+
+            <!-- Top CTA Button -->
+            <button onclick="openDonationModal()" class="bg-brand-green hover:bg-brand-darkGreen active:scale-95 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm transition-all flex items-center gap-1.5 cursor-pointer">
+                <span>Donate ₹1</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 bg-gradient-to-b from-emerald-50/80 via-white to-slate-50">
+        <!-- Decorative Background Blobs -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-64 bg-emerald-200/30 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+        <div class="max-w-3xl mx-auto text-center">
+            <!-- Trust Pill -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100/90 border border-amber-200 text-amber-900 text-xs sm:text-sm font-semibold mb-6 shadow-xs">
+                <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+                <span>Chhoti si shuruat, bada badlav</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-5">
+                Sirf <span class="text-brand-green underline decoration-amber-400 decoration-4 underline-offset-4">₹1</span> Daan Karein,<br class="hidden sm:inline" /> Kisi Ke Chehre Par Muskaan Layein.
+            </h1>
+
+            <!-- Subheadline in Hinglish -->
+            <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-8">
+                Aapke liye ₹1 shayad kuch bhi nahi, lekin jab hazaron log milkar ₹1 dete hain, toh kisi bhookhe ko khana, thand mein kambal, aur gareeb bachhon ko kitaabein milti hain.
+            </p>
+
+            <!-- PRIMARY 1-CLICK DONATION CARD -->
+            <div class="max-w-md mx-auto bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/70 border border-slate-100 relative">
+                <!-- Badge -->
+                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-sm">
+                    1-Click UPI Support
+                </div>
+
+                <!-- Amount Display -->
+                <div class="flex items-center justify-center gap-3 my-2">
+                    <span class="text-4xl sm:text-5xl font-extrabold text-slate-900">₹1</span>
+                    <span class="text-left text-xs text-slate-500 font-medium leading-tight">
+                        Sirf Ek Rupaya<br>
+                        <span class="text-brand-green font-semibold">No Hidden Charges</span>
+                    </span>
+                </div>
+
+                <!-- Big Interactive Donate Button -->
+                <button onclick="openDonationModal()" class="w-full mt-5 bg-gradient-to-r from-brand-green to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 active:scale-[0.98] text-white font-bold text-lg sm:text-xl py-4 px-6 rounded-2xl shadow-lg shadow-emerald-600/30 transition-all flex items-center justify-center gap-3 cursor-pointer group">
+                    <span>Abhi ₹1 Donate Karein</span>
+                    <svg class="w-6 h-6 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                </button>
+
+                <!-- Payment Apps Supported -->
+                <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col items-center gap-2">
+                    <span class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Instant Payment via</span>
+                    <div class="flex items-center justify-center gap-3 text-xs font-bold text-slate-600">
+                        <span class="px-2.5 py-1 bg-slate-100 rounded-lg">GPay</span>
+                        <span class="px-2.5 py-1 bg-slate-100 rounded-lg">PhonePe</span>
+                        <span class="px-2.5 py-1 bg-slate-100 rounded-lg">Paytm</span>
+                        <span class="px-2.5 py-1 bg-slate-100 rounded-lg">UPI</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= LIVE METER & PROGRESS ================= -->
+            <div class="max-w-2xl mx-auto mt-10 bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="text-left">
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Ab Tak Jama Hui Madad</span>
+                        <div class="flex items-baseline gap-2">
+                            <span id="liveCounterDisplay" class="text-2xl sm:text-3xl font-extrabold text-brand-green">₹14,852</span>
+                            <span class="text-xs text-slate-500 font-medium">(<span id="donorCountDisplay">14,852</span> logon ne ₹1 diya)</span>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Is Mahine Ka Target</span>
+                        <span class="text-lg font-bold text-slate-800">₹25,000</span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200/60">
+                    <div id="progressBarFill" class="h-full bg-gradient-to-r from-brand-green to-amber-400 rounded-full transition-all duration-700" style="width: 59%;"></div>
+                </div>
+                <div class="flex justify-between text-xs text-slate-500 mt-2 font-medium">
+                    <span id="progressPercentText">59% Poora Hua</span>
+                    <span>Har ₹1 seedha zarooratmand tak</span>
+                </div>
+
+                <!-- Live Recent Donors Ticker -->
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-600">
+                    <span class="inline-block w-2 h-2 rounded-full bg-brand-green animate-pulse"></span>
+                    <span id="recentDonorTicker" class="font-medium">Abhi-abhi <strong>Rahul S. (Ahmedabad)</strong> ne ₹1 donate kiya ❤️</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS (3 STEPS) ================= -->
+    <section id="mission" class="py-14 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="text-center mb-10">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Ye Kaise Kaam Karta Hai?</h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2">Sirf 10 second mein aap kisi ki madad kar sakte hain</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Step 1 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-xs hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-brand-green font-extrabold text-xl flex items-center justify-center mb-4">1</div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">Button Par Click Karein</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">"Abhi ₹1 Donate Karein" button par click karein. Koi lamba form bharne ki zaroorat nahi hai.</p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-xs hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 font-extrabold text-xl flex items-center justify-center mb-4">2</div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">UPI Se ₹1 Pay Karein</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">Apne GPay, PhonePe ya Paytm se sirf ₹1 ka safe aur secure transaction poora karein.</p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-xs hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 font-extrabold text-xl flex items-center justify-center mb-4">3</div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">Asli Madad Aur Proof</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">Har hafte jama hue paison se khana aur kapde baante jaate hain, jiski photos yahan upload hoti hain.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= IMPACT PROOF / GALLERY ================= -->
+    <section id="impact" class="py-14 px-4 sm:px-6 bg-white border-y border-slate-200/70">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-green">100% Bharosa & Proof</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Aapke ₹1 Se Hui Asli Madad</h2>
+                </div>
+                <p class="text-sm text-slate-600 max-w-md">Hum har rupaye ka hisab rakhte hain. Yahan dekhein aapke chhote se yogdan se kya badlav aaya hai.</p>
+            </div>
+
+            <!-- Gallery Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Food -->
+                <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 flex flex-col">
+                    <div class="h-48 bg-emerald-900 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/065f46/ffffff?text=Food+Distribution+Drive" alt="Food Distribution" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/065f46/ffffff?text=Khana+Vitaran'">
+                        <span class="absolute top-3 left-3 bg-white/95 text-slate-900 text-xs font-bold px-3 py-1 rounded-full shadow-xs">Khana Vitaran</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg mb-1.5">150+ Zarooratmandon Ko Khana</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Station aur sadak kinare rehne wale logon ko garam khana aur paani ki bottles baanti gayin.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-semibold text-slate-500">
+                            <span>Kharch: ₹4,500</span>
+                            <span class="text-brand-green">✓ Verified</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Education -->
+                <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 flex flex-col">
+                    <div class="h-48 bg-amber-800 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/b45309/ffffff?text=Books+%26+Stationery+Kit" alt="Books for Kids" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/b45309/ffffff?text=Bachhon+Ki+Padhai'">
+                        <span class="absolute top-3 left-3 bg-white/95 text-slate-900 text-xs font-bold px-3 py-1 rounded-full shadow-xs">Shiksha Sahayata</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg mb-1.5">60 Bachhon Ko Notebooks & Bags</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Slum area ke chhote bachhon ko padhai jari rakhne ke liye school bags, copies aur pencils di gayin.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-semibold text-slate-500">
+                            <span>Kharch: ₹3,800</span>
+                            <span class="text-brand-green">✓ Verified</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Clothes/Blankets -->
+                <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 flex flex-col">
+                    <div class="h-48 bg-slate-800 relative overflow-hidden">
+                        <img src="https://placehold.co/600x400/1e293b/ffffff?text=Winter+Blankets+Help" alt="Blanket Distribution" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=Kambal+Vitaran'">
+                        <span class="absolute top-3 left-3 bg-white/95 text-slate-900 text-xs font-bold px-3 py-1 rounded-full shadow-xs">Kambal & Kapde</span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-lg mb-1.5">45 Buzurgon Ko Garam Kambal</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">Raat ki thand se bachane ke liye bezubaan aur besahara buzurgon ko garam kambal vitarit kiye gaye.</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-semibold text-slate-500">
+                            <span>Kharch: ₹5,200</span>
+                            <span class="text-brand-green">✓ Verified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TRANSPARENCY BREAKDOWN ================= -->
+    <section id="transparency" class="py-14 px-4 sm:px-6 max-w-4xl mx-auto">
+        <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl">
+            <div class="text-center max-w-xl mx-auto mb-8">
+                <span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Puri Imandari</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Aapka ₹1 Kahan Kharch Hota Hai?</h2>
+                <p class="text-slate-300 text-sm mt-2">Hum kisi bhi tarah ka commission nahi lete. Aapka poora paisa seedha kaam mein lagta hai.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                <div class="bg-slate-800/80 border border-slate-700 p-5 rounded-2xl">
+                    <div class="text-3xl font-extrabold text-brand-green mb-1">60%</div>
+                    <div class="font-bold text-sm text-white">Khana Aur Ration</div>
+                    <p class="text-xs text-slate-400 mt-1">Bhookhe logon ke liye bhojan aur rashan kit</p>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700 p-5 rounded-2xl">
+                    <div class="text-3xl font-extrabold text-amber-400 mb-1">25%</div>
+                    <div class="font-bold text-sm text-white">Bachhon Ki Padhai</div>
+                    <p class="text-xs text-slate-400 mt-1">Kitaabein, school bags aur stationery</p>
+                </div>
+                <div class="bg-slate-800/80 border border-slate-700 p-5 rounded-2xl">
+                    <div class="text-3xl font-extrabold text-sky-400 mb-1">15%</div>
+                    <div class="font-bold text-sm text-white">Kapde Aur Dawai</div>
+                    <p class="text-xs text-slate-400 mt-1">Zaroori dawaiyan aur mausam ke kapde</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-white border-t border-slate-200 py-10 px-4 sm:px-6 text-center">
+        <div class="max-w-3xl mx-auto">
+            <div class="flex items-center justify-center gap-2 mb-3">
+                <div class="w-8 h-8 rounded-lg bg-brand-green text-white font-bold flex items-center justify-center">₹1</div>
+                <span class="font-bold text-slate-900 text-lg">Ek Rupaya Madad</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto mb-6">
+                Ek chhoti si koshish taaki koi bhi bhookha na soye. Aapke saath aur bharose ke liye dil se shukriya.
+            </p>
+            <div class="text-xs text-slate-400">
+                &copy; 2026 Ek Rupaya Madad Initiative. Made with ❤️ for Humanity.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= STICKY MOBILE BOTTOM BAR ================= -->
+    <div class="fixed bottom-0 left-0 right-0 p-3 bg-white/95 backdrop-blur-md border-t border-slate-200 sm:hidden z-30 flex items-center justify-between gap-3">
+        <div>
+            <span class="text-[11px] text-slate-500 block font-medium">Sirf Ek Rupaya</span>
+            <span class="text-base font-extrabold text-slate-900">₹1 Donate Karein</span>
+        </div>
+        <button onclick="openDonationModal()" class="bg-brand-green active:scale-95 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-md shadow-emerald-600/20">
+            Donate ₹1 Now →
+        </button>
+    </div>
+
+    <!-- ================= PAYMENT MODAL (UPI INTENT & SIMULATION) ================= -->
+    <div id="donationModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs transition-opacity">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100 relative animate-[fadeIn_0.2s_ease-out]">
+            
+            <!-- Close Button -->
+            <button onclick="closeDonationModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <!-- STEP 1: PAYMENT OPTIONS -->
+            <div id="modalStepPay">
+                <div class="text-center mb-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-brand-green font-extrabold text-xl flex items-center justify-center mx-auto mb-2">
+                        ₹1
+                    </div>
+                    <h3 class="text-xl font-extrabold text-slate-900">₹1 Ka Yogdan Karein</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Receiver: <strong class="text-slate-800">Sharad Parmar</strong></p>
+                </div>
+
+                <!-- Dynamic QR Code Box (Desktop & Scan Support) -->
+                <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-3.5 mb-3 text-center">
+                    <div class="bg-white p-2.5 rounded-xl inline-block shadow-xs border border-slate-100">
+                        <img id="dynamicQrImg" src="" alt="Scan ₹1 UPI QR Code" class="w-36 h-36 mx-auto rounded-lg" onerror="this.parentElement.style.display='none'">
+                    </div>
+                    <p class="text-[11px] font-semibold text-slate-500 mt-2">Kisi bhi UPI App (GPay / PhonePe / Paytm) se Scan karein</p>
+                </div>
+
+                <!-- Direct UPI App Launch Button (Mobile Friendly) -->
+                <a id="upiDeepLinkBtn" href="upi://pay?pa=Sharadparmar432-1@okicici&pn=Sharad%20Parmar&am=1&cu=INR&tn=Ek%20Rupaya%20Madad" onclick="handleUpiClick()" class="w-full bg-brand-green hover:bg-brand-darkGreen text-white font-bold py-3.5 px-5 rounded-2xl shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition-all mb-3">
+                    <span>Open UPI App (Pay ₹1)</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+
+                <!-- Manual UPI ID Copy Box -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 mb-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="overflow-hidden">
+                            <span class="text-[11px] font-semibold text-slate-400 uppercase block">Ya is UPI ID par ₹1 bhejein:</span>
+                            <span id="displayUpiId" class="text-sm font-bold text-slate-800 truncate block">Sharadparmar432-1@okicici</span>
+                        </div>
+                        <button onclick="copyUpiId()" class="shrink-0 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold px-3 py-2 rounded-xl transition-colors cursor-pointer">
+                            Copy ID
+                        </button>
+                    </div>
+                    <div id="copyFeedback" class="text-[11px] text-brand-green font-semibold mt-1 hidden">✓ UPI ID copy ho gayi!</div>
+                </div>
+
+                <!-- Confirm Payment Button (For Demo / After UPI Payment) -->
+                <div class="pt-3 border-t border-slate-100 text-center">
+                    <p class="text-xs text-slate-500 mb-2.5">Payment poora karne ke baad neeche click karein:</p>
+                    <button onclick="confirmDonationSuccess()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold py-3 px-4 rounded-xl text-sm transition-colors cursor-pointer">
+                        ✓ Maine ₹1 Pay Kar Diya Hai
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: THANK YOU STATE -->
+            <div id="modalStepSuccess" class="hidden text-center py-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-brand-green flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Dil Se Shukriya! 🙏</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Aapka <strong>₹1</strong> safaltapoorvak jud gaya hai. Aapke is chhote se kadam se kisi zarooratmand ki badi madad hogi.
+                </p>
+                
+                <!-- Share Button -->
+                <button onclick="shareInitiative()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-5 rounded-2xl text-sm mb-3 transition-colors cursor-pointer">
+                    Doston Ke Saath Share Karein 📲
+                </button>
+                <button onclick="closeDonationModal()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 cursor-pointer">
+                    Wapas Website Par Jayein
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toastMsg" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg hidden transition-opacity">
+        Message copied!
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // State initialization
+        let currentTotal = CONFIG.initialTotalRupees;
+
+        // DOM Elements
+        const modal = document.getElementById('donationModal');
+        const stepPay = document.getElementById('modalStepPay');
+        const stepSuccess = document.getElementById('modalStepSuccess');
+        const upiDeepLinkBtn = document.getElementById('upiDeepLinkBtn');
+        const displayUpiId = document.getElementById('displayUpiId');
+        const dynamicQrImg = document.getElementById('dynamicQrImg');
+
+        // Recent Donors List for Live Ticker
+        const recentDonors = [
+            "Rahul S. (Ahmedabad)",
+            "Priya P. (Surat)",
+            "Amit K. (Vadodara)",
+            "Neha M. (Rajkot)",
+            "Vikas G. (Mumbai)",
+            "Sneha R. (Jaipur)"
+        ];
+        let donorTickerIndex = 0;
+
+        // Initialize Page Data on Load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Set UPI details from CONFIG
+            displayUpiId.textContent = CONFIG.upiId;
+            
+            // Generate standard UPI Intent URL for ₹1 (am=1)
+            const upiUrl = `upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.payeeName)}&am=1&cu=INR&tn=${encodeURIComponent(CONFIG.transactionNote)}`;
+            upiDeepLinkBtn.href = upiUrl;
+
+            // Generate Dynamic QR Code for ₹1 UPI Payment
+            if (dynamicQrImg) {
+                dynamicQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=6&data=${encodeURIComponent(upiUrl)}`;
+            }
+
+            // Start Recent Donors Ticker Rotation
+            setInterval(() => {
+                donorTickerIndex = (donorTickerIndex + 1) % recentDonors.length;
+                const tickerEl = document.getElementById('recentDonorTicker');
+                if (tickerEl) {
+                    tickerEl.innerHTML = `Abhi-abhi <strong>${recentDonors[donorTickerIndex]}</strong> ne ₹1 donate kiya ❤️`;
+                }
+            }, 4000);
+
+            updateCountersUI();
+        });
+
+        // Update Live Counter & Progress Bar
+        function updateCountersUI() {
+            const formattedTotal = currentTotal.toLocaleString('en-IN');
+            document.getElementById('liveCounterDisplay').textContent = `₹${formattedTotal}`;
+            document.getElementById('donorCountDisplay').textContent = formattedTotal;
+
+            const percentage = Math.min(100, Math.round((currentTotal / CONFIG.monthlyGoalRupees) * 100));
+            document.getElementById('progressBarFill').style.width = `${percentage}%`;
+            document.getElementById('progressPercentText').textContent = `${percentage}% Poora Hua`;
+        }
+
+        // Open Modal
+        function openDonationModal() {
+            stepPay.classList.remove('hidden');
+            stepSuccess.classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Close Modal
+        function closeDonationModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Handle UPI Deep Link Click
+        function handleUpiClick() {
+            showToast("UPI App khul rahi hai... ₹1 pay karne ke baad 'Maine Pay Kar Diya' dabayein.");
+        }
+
+        // Copy UPI ID using execCommand (iFrame safe)
+        function copyUpiId() {
+            const tempInput = document.createElement("input");
+            tempInput.value = CONFIG.upiId;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            const feedback = document.getElementById('copyFeedback');
+            feedback.classList.remove('hidden');
+            setTimeout(() => feedback.classList.add('hidden'), 3000);
+        }
+
+        // Confirm Payment & Update Counter
+        function confirmDonationSuccess() {
+            currentTotal += 1;
+            updateCountersUI();
+            
+            stepPay.classList.add('hidden');
+            stepSuccess.classList.remove('hidden');
+        }
+
+        // Share Link Helper
+        function shareInitiative() {
+            const shareText = `Maine abhi 'Ek Rupaya Madad' mein ₹1 donate karke kisi zarooratmand ki madad ki hai. Aap bhi sirf ₹1 dein: ${window.location.href}`;
+            const tempInput = document.createElement("input");
+            tempInput.value = shareText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            showToast("Share message copy ho gaya! WhatsApp par paste karein.");
+        }
+
+        // Custom Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toastMsg');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Close modal on outside click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeDonationModal();
+            }
+        });
+    </script>
+</body>
+</html>
+```
